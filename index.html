@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>成人 ICU 靜脈輸注安全 · v021</title><meta name="author" content="李嘎閑"><style>
+<title>成人 ICU 靜脈輸注安全 · v026</title><meta name="author" content="李嘎閑"><style>
 *{box-sizing:border-box}body{background:#eff4f5;margin:0;font:16px/1.65 system-ui;color:#18384a}
 header .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:#b4ebdf;font-weight:600;margin-bottom:5px}header{background:#103749;color:white}header div,main{max-width:1120px;margin:auto;padding:19px}
 h1,h2,h3,p{margin:0 0 10px}h1{font-size:25px}h2{font-size:21px}h3{font-size:17px;color:#075856}
@@ -25,11 +25,36 @@ main a[data-ref]:hover,main a[data-ref]:focus-visible{color:#005951}
 .unit strong{margin-bottom:3px}.unit article{text-wrap:pretty}.unit small{margin-top:5px}.unit small+small{margin-top:1px}
 .limit{margin-top:4px;color:#783418;font-size:15px}
 @media(max-width:600px){.unit{padding:9px}.unit article{padding:10px}}
-#detail h2{color:#133d50;overflow-wrap:anywhere;margin-bottom:6px}#detail>h3:first-of-type{color:#006457;font-size:19px;line-height:1.5}#detail .limit{font-weight:650;margin-bottom:8px}.piv,.urgent{background:#edf7f5;border-left:4px solid #10776e;padding:12px;margin:12px 0}.urgent{background:#fff6e7;border-color:#c48834}#detail .piv h3{font-size:16px}#detail .unit{margin-top:16px}#detail .insert{margin-top:10px}#detail .stand{margin:12px 0;padding:10px;background:#edf3f8}#detail .stand summary{font-weight:bold;color:#23506b;cursor:pointer;font-size:15px}#detail .stand b{color:#243e55;font-size:15px}</style><header><div><h1>成人 ICU 靜脈輸注安全</h1><p class="meta"><span>Version v025</span><span>更新日期：<time datetime="2026-12-16">2026-12-16</time></span><span>作者：李嘎閑</span></p><small>覆核草稿｜外滲處置與配對仍待覆核。配方、警示及共線均未經院內核准。</small></div></header>
+#detail h2{color:#133d50;overflow-wrap:anywhere;margin-bottom:6px}#detail>h3:first-of-type{color:#006457;font-size:19px;line-height:1.5}#detail .limit{font-weight:650;margin-bottom:8px}.piv,.urgent{background:#edf7f5;border-left:4px solid #10776e;padding:12px;margin:12px 0}.urgent{background:#fff6e7;border-color:#c48834}#detail .piv h3{font-size:16px}#detail .unit{margin-top:16px}#detail .insert{margin-top:10px}#detail .stand{margin:12px 0;padding:10px;background:#edf3f8}#detail .stand summary{font-weight:bold;color:#23506b;cursor:pointer;font-size:15px}#detail .stand b{color:#243e55;font-size:15px}
+#mixCalc .mix-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;margin-bottom:9px}
+#mixCalc .mix-field>label{display:block;font-weight:650;margin-bottom:4px}
+#mixCalc .mix-field small{font-weight:400;color:#536d79}
+#mixCalc .mix-input{display:flex;align-items:center;gap:6px}
+#mixCalc .mix-input input{flex:1;width:0;min-width:0}
+#mixCalc output{display:block;white-space:pre-line;overflow-wrap:anywhere;min-height:1.45em}
+</style><header><div><h1>成人 ICU 靜脈輸注安全</h1><p class="meta"><span>Version v026</span><span>更新日期：<time datetime="2026-12-16">2026-12-16</time></span><span>作者：李嘎閑</span></p><small>覆核草稿｜外滲處置與配對仍待覆核。配方、警示及共線均未經院內核准。</small></div></header>
 <main><nav id="nav"></nav>
 <section id="picker"><small id="scope"></small><div class="row"><select id="category" aria-label="ICU 主要功能"><option value="">全部功能</option></select><input id="search" placeholder="代碼、商品名或學名" aria-label="搜尋"><select id="drug" aria-label="品項"></select></div></section>
 <section id="single"><div id="detail"></div>
-<div id="mixCalc"><h3>藥物泡製濃度計算</h3><div class="row"><label>總藥量 <input type="number" id="amount" min="0" step="any"></label><select id="unit" aria-label="藥量單位"><option>mg</option><option>µg</option><option>g</option><option>IU</option><option>mmol</option></select><label>最終體積 <input id="vol" type="number" min="0" step="any"> mL</label></div><output id="conc"></output><p>直接加入時，最終體積＝原袋標示量＋藥液量。若寫「泡成」或「配至」，請填指定總量。</p></div></section>
+<div id="mixCalc" aria-labelledby="mixCalcTitle">
+<h3 id="mixCalcTitle">藥物泡製濃度計算</h3>
+<div class="mix-fields">
+ <div class="mix-field">
+  <label for="amount">總藥量</label>
+  <div class="mix-input"><input type="number" id="amount" min="0" step="any" inputmode="decimal"><select id="unit" aria-label="藥量單位"><option>mg</option><option>µg</option><option>g</option><option>IU</option><option>mmol</option></select></div>
+ </div>
+ <div class="mix-field">
+  <label for="vol">最終體積</label>
+  <div class="mix-input"><input id="vol" type="number" min="0" step="any" inputmode="decimal"><span>mL</span></div>
+ </div>
+ <div class="mix-field">
+  <label for="target">目標濃度 <small>選填</small></label>
+  <div class="mix-input"><input id="target" type="number" min="0" step="any" inputmode="decimal"><select id="targetUnit" aria-label="目標濃度單位"><option value="mg">mg/mL</option><option value="µg">µg/mL</option><option value="g">g/mL</option><option value="IU">IU/mL</option><option value="mmol">mmol/mL</option></select></div>
+ </div>
+</div>
+<output id="conc" for="amount unit vol target targetUnit" aria-live="polite"></output>
+<p>直接加入時，最終體積＝原袋標示量＋藥液量。若寫「泡成」或「配至」，請填指定總量。</p>
+</div></section>
 <section id="leak" hidden></section>
 <section id="pairs" hidden><h2>輸注相容性查詢</h2><p>Y-site 同時輸注，選 2–5 項，含持續輸注的輸液。未核對實際配方前先分線。</p><details style="margin-bottom:12px"><summary>院內靜脈抗感染藥 · 38 項</summary><div id="ablist"></div></details><div id="choices"  class="row"><label>藥物一 <input type="search" id="firstFilter" placeholder="輸入學名、商品名或代碼篩選"><select id="first"></select></label><label>藥物二 <input type="search" id="secondFilter" placeholder="輸入學名、商品名或代碼篩選"><select id="second"></select></label></div>
 <div class="row"><button id="plus">＋ 加一項</button><button id="minus">移除末項</button><button id="resetPairs">清空</button></div><div id="answer" role="status" class="warn"></div><small>僅評估兩藥 Y-site。抗感染藥依院內藥物 3–7 的靜脈製劑列入，短碼僅供查詢。濃度、稀釋液或製劑未確認時先分線。<br>C 相容 · I 不相容 · ? 條件相關或結果不一 · Ø 空白</small></section>
@@ -159,13 +184,48 @@ for(const [k,v] of Object.entries(headers)){
  const btn=document.createElement('button')
  btn.id='tab'+k;btn.textContent=v;btn.onclick=()=>show(k);el('nav').append(btn)
 }
-function positive(id){
- const v=el(id).valueAsNumber
- return Number.isFinite(v)&&v>0?v:NaN
-}
+const massInMg = { g: 1000, mg: 1, 'µg': 0.001 }
+const validPositive = value => Number.isFinite(value) && value > 0
+const formatMix = value => Number(value.toPrecision(7)).toString()
 function calc(){
- const c=positive('amount')/positive('vol')
- el('conc').textContent=Number.isFinite(c)&&c>0?'終濃度 ≈ '+Number(c.toPrecision(7))+' '+el('unit').value+'/mL':'請填寫兩個正數'
+ const amount = el('amount').valueAsNumber
+ const volume = el('vol').valueAsNumber
+ const target = el('target').valueAsNumber
+ const unit = el('unit').value
+ const targetUnit = el('targetUnit').value
+ const lines = []
+ const actual = amount / volume
+ if(validPositive(actual) && validPositive(amount) && validPositive(volume)){
+  lines.push('終濃度 ≈ ' + formatMix(actual) + ' ' + unit + '/mL')
+ }
+ if(['amount','vol','target'].some(id => {
+  const field = el(id)
+  return field.validity.badInput || (field.value !== '' && !validPositive(field.valueAsNumber))
+ })){
+  lines.push('請填寫大於零的正數。')
+ }else if(validPositive(target)){
+  const factor = unit === targetUnit ? 1 : massInMg[unit] / massInMg[targetUnit]
+  if(!Number.isFinite(factor)){
+   lines.push('請選相容的單位。g、mg、µg 可互換，IU 與 mmol 各自用相同單位計算。')
+  }else{
+   const targetInAmountUnit = target / factor
+   if(validPositive(amount)){
+    const needed = amount / targetInAmountUnit
+    lines.push(validPositive(needed) ? '達到目標所需的最終體積 ≈ ' + formatMix(needed) + ' mL' : '計算超出數值範圍，請核對輸入。')
+    if(validPositive(actual) && validPositive(targetInAmountUnit)){
+     const ratio = actual / targetInAmountUnit
+     const difference = Math.abs(ratio - 1) <= 1e-10 ? '達到' : ratio > 1 ? '高於' : '低於'
+     lines.push('目前終濃度' + difference + '目標 ' + formatMix(target) + ' ' + targetUnit + '/mL。')
+    }
+   }else if(validPositive(volume)){
+    const needed = targetInAmountUnit * volume
+    lines.push(validPositive(needed) ? '達到目標所需的總藥量 ≈ ' + formatMix(needed) + ' ' + unit : '計算超出數值範圍，請核對輸入。')
+   }else{
+    lines.push('請再填總藥量，或填最終體積。')
+   }
+  }
+ }
+ el('conc').textContent = lines.join('\n') || '請填兩個正數，計算終濃度、最終體積或總藥量。'
 }
 function citeFluid(row){return cite(row[8])||'院內清單（未公開）'}
 function fluidBox(k){
@@ -182,8 +242,9 @@ for(const c of new Set(Object.values(data.catalog).map(r=>r[0])))el('fluidClass'
 el('fluidClass').onchange=el('fluidQuery').oninput=listFluids
 function selectDrug(){
  const code=el('drug').value,d=data.drugs[code]
- for(const id of ['amount','vol'])el(id).value=''
+ for(const id of ['amount','vol','target'])el(id).value=''
  el('unit').value=['KCL','K10','K15'].includes(d?.code)?'mmol':d?.code==='GLY09'?'mmol':'mg'
+ el('targetUnit').value=el('unit').value
  calc()
  if(data.antibiotics[code])return showAgent(data.antibiotics[code])
  el('mixCalc').hidden=!d
@@ -288,6 +349,10 @@ compare()
 
 el('source').innerHTML='<h2>先看問題，再選來源</h2><p>製品與稀釋限制查台灣實品仿單及院內核准規範。給藥途徑先看適用指引。Galway 是外院操作參考，不能單獨決定本院配法。</p><p>已按成分比對 23 個品項的成人持續輸注標準濃度，詳見各藥品下方的  '+cite('S4S')+'。Y-site 可另查 '+cite('ASHPID')+' 及原始配伍試驗。此版未逐對查閱 ASHP 資料庫，現有配對仍依各筆引用。</p><p>106 項。39 筆實品回覆有 33 筆相符，另 5 筆已比對健保碼。D5HS 500 mL 按成分及容量收錄。單位作法與仿單差異請藥師覆核。未以 Micromedex 重新判讀配對。</p><h2>院內品項仿單優先</h2><p>請比對現用藥瓶及許可證。僅標示已核對的欄位，其餘途徑、Grade、外滲和共線建議依各項來源，待藥師覆核。</p><h2>輸注相容性查詢｜主要判讀依據</h2><p>以雙藥 Y-site 為限。先查製劑限制，再比對實測條件及管路要求。未確認前分線。</p>'+table(['資料類型','判讀方式','原始資料'],data.compatMethods.map(([a,b,c])=>[a,b,cite(c)]))+'<h2>CVC／周邊給藥判讀依據</h2>'+table(['來源類型','如何採用','索引'],data.methods.map(([a,b,c])=>[a,b,cite(c==='N* G* GP'?'Nmidazolam G8 GP':c)||c]))+'<h2>外滲處置依據</h2><p>抗感染藥依藥名、成分或通用流程分層。未核實專屬處置者不指定敷法。</p>'+evidence('共同流程與分型','U EV A')+'<h2>逐項核對範圍</h2>'+table(['院內品項','核對狀態與台灣仿單'],Object.keys(data.labels).map(k=>[escapeText(display(k)),insertInfo(k)]))+'<h2>查核來源</h2>'+table(['代碼','來源'],Object.entries(data.refs).map(([k,[title,url]])=>[k,url.startsWith('https:')?'<a target="_blank" rel="noopener" href="'+url+'">'+title+'</a>':title]))
 el('search').oninput=search;el('drug').onchange=selectDrug
-for(const id of ['amount','vol','unit'])el(id).oninput=calc
+for(const id of ['amount','vol','target','targetUnit'])el(id).oninput=calc
+el('unit').oninput=()=>{
+ if(el('target').value==='')el('targetUnit').value=el('unit').value
+ calc()
+}
 listFluids();search();show('single')
 </script></html>
