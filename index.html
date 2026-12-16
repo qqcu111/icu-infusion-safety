@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>成人 ICU 靜脈輸注安全 · v026</title><meta name="author" content="李嘎閑"><style>
+<title>成人 ICU 靜脈輸注安全 · v027</title><meta name="author" content="李嘎閑"><style>
 *{box-sizing:border-box}body{background:#eff4f5;margin:0;font:16px/1.65 system-ui;color:#18384a}
 header .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:#b4ebdf;font-weight:600;margin-bottom:5px}header{background:#103749;color:white}header div,main{max-width:1120px;margin:auto;padding:19px}
 h1,h2,h3,p{margin:0 0 10px}h1{font-size:25px}h2{font-size:21px}h3{font-size:17px;color:#075856}
@@ -32,7 +32,8 @@ main a[data-ref]:hover,main a[data-ref]:focus-visible{color:#005951}
 #mixCalc .mix-input{display:flex;align-items:center;gap:6px}
 #mixCalc .mix-input input{flex:1;width:0;min-width:0}
 #mixCalc output{display:block;white-space:pre-line;overflow-wrap:anywhere;min-height:1.45em}
-</style><header><div><h1>成人 ICU 靜脈輸注安全</h1><p class="meta"><span>Version v026</span><span>更新日期：<time datetime="2026-12-16">2026-12-16</time></span><span>作者：李嘎閑</span></p><small>覆核草稿｜外滲處置與配對仍待覆核。配方、警示及共線均未經院內核准。</small></div></header>
+#detail .route-grade{display:inline-block;vertical-align:middle;margin-inline-start:0.45em;padding:2px 8px;border:1px solid currentColor;border-radius:5px;background:#edf5f7;color:#294957;font-size:13px;font-weight:750;line-height:1.5;white-space:nowrap}
+#detail .route-grade-a{background:#ffebe7;color:#82281b}#detail .route-grade-b{background:#fff2d9;color:#6d4a14}#detail .route-grade-c{background:#edf5f7;color:#294957}</style><header><div><h1>成人 ICU 靜脈輸注安全</h1><p class="meta"><span>Version v027</span><span>更新日期：<time datetime="2026-12-16">2026-12-16</time></span><span>作者：李嘎閑</span></p><small>覆核草稿｜外滲處置與配對仍待覆核。配方、警示及共線均未經院內核准。</small></div></header>
 <main><nav id="nav"></nav>
 <section id="picker"><small id="scope"></small><div class="row"><select id="category" aria-label="ICU 主要功能"><option value="">全部功能</option></select><input id="search" placeholder="代碼、商品名或學名" aria-label="搜尋"><select id="drug" aria-label="品項"></select></div></section>
 <section id="single"><div id="detail"></div>
@@ -240,6 +241,12 @@ function listFluids(){
 el('fluidList').onclick=e=>{const k=e.target.dataset.code;if(k){show('single');el('category').value='';el('search').value='';search();el('drug').value=k;selectDrug();window.scrollTo(0,0)}}
 for(const c of new Set(Object.values(data.catalog).map(r=>r[0])))el('fluidClass').add(new Option(c,c))
 el('fluidClass').onchange=el('fluidQuery').oninput=listFluids
+const gradeWarnings = { A: '主動確認', B: '條件提醒', C: '固定提示' }
+function routeGrade(grade){
+ const warning = gradeWarnings[grade]
+ if(!warning)return ''
+ return ' <span class="route-grade route-grade-'+grade.toLowerCase()+'" title="警示分級 '+grade+'：'+warning+'" aria-label="Grade '+grade+'，'+warning+'">Grade '+grade+'</span>'
+}
 function selectDrug(){
  const code=el('drug').value,d=data.drugs[code]
  for(const id of ['amount','vol','target'])el(id).value=''
@@ -250,7 +257,7 @@ function selectDrug(){
  el('mixCalc').hidden=!d
  const fluid=d&&data.fluids.includes(d.code)
  const showMix=d&&!fluid&&d.formula[0]!=='—'&&d.status!=='院內原註待核'
- el('detail').innerHTML=d?'<h2>'+(d.brand.startsWith(d.name+' ')?d.brand:d.name+' ｜ '+d.brand)+'</h2><h3>'+d.title+'</h3>'+peripheral(code)+'<div class="dil"><b>稀釋液種類</b>　'+escapeText(d.diluent)+(/NS|D5W/.test(d.diluent)?'<small>NS＝0.9% NaCl　D5W＝5% 葡萄糖液</small>':'')+'</div>'+fluidBox(d.code)+(fluid?'':'<div class="warn"><b>給藥注意事項</b>　'+d.condition+'</div>')+(showMix?'<h3>仿單調製資訊</h3>':'')+(showMix?'<small>'+d.status+'</small>'+table(['取藥量','另加稀釋液','最終體積'],[d.formula.slice(0,3)]):'')+'<p>'+d.prep+'</p><small>'+d.prompt+'</small>'+evidence('其他參考（仿單未列者待核）',d.source.split(' ').filter(x=>!x.startsWith('TW_')),'見上方製品資料')+(fluid?'':'<details><summary>原始紀錄與警示分級</summary>本品 Grade（'+d.grade+'）為警示層級，非證據等級。A 主動確認、B 條件提醒、C 固定提示。<p>'+d.recipe+' ｜ X '+d.orig+'</p></details>'):'查無品項'
+ el('detail').innerHTML=d?'<h2>'+(d.brand.startsWith(d.name+' ')?d.brand:d.name+' ｜ '+d.brand)+'</h2><h3>'+d.title+routeGrade(d.grade)+'</h3>'+peripheral(code)+'<div class="dil"><b>稀釋液種類</b>　'+escapeText(d.diluent)+(/NS|D5W/.test(d.diluent)?'<small>NS＝0.9% NaCl　D5W＝5% 葡萄糖液</small>':'')+'</div>'+fluidBox(d.code)+(fluid?'':'<div class="warn"><b>給藥注意事項</b>　'+d.condition+'</div>')+(showMix?'<h3>仿單調製資訊</h3>':'')+(showMix?'<small>'+d.status+'</small>'+table(['取藥量','另加稀釋液','最終體積'],[d.formula.slice(0,3)]):'')+'<p>'+d.prep+'</p><small>'+d.prompt+'</small>'+evidence('其他參考（仿單未列者待核）',d.source.split(' ').filter(x=>!x.startsWith('TW_')),'見上方製品資料')+(fluid?'':'<details><summary>原始紀錄與警示分級</summary>本品 Grade（'+d.grade+'）為警示層級，非證據等級。A 主動確認、B 條件提醒、C 固定提示。<p>'+d.recipe+' ｜ X '+d.orig+'</p></details>'):'查無品項'
  if(data.s4s[code]){
  const [pg,c]=data.s4s[code]
  el('detail').insertAdjacentHTML('beforeend','<details class="stand"><summary>ASHP 成人持續輸注標準濃度比對</summary><p>僅供藥師核對標準濃度，不代表周邊安全上限或院內核准配方。</p><b>'+c+'</b><br>'+cite('S4S')+' 2026 年 12 月版，第 '+pg+' 頁及第 5、12 頁說明</details>')
